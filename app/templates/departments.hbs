@@ -1,0 +1,49 @@
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Department</h1>
+        <p class="page-subtitle">{{this.model.length}} total departments</p>
+    </div>
+    <button class="btn btn-primary" {{action "goToNew"}}>
+        + Add Department
+    </button>
+</div>
+
+{{! Department table }}
+<div class="card">
+    {{#if this.model.length}}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each this.model as |department|}}
+            <tr>
+                <td>{{department.name}}</td>
+                <td>{{department.description}}</td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-sm" {{on "click" (fn this.viewEmployee department)}}>
+                            View
+                        </button>
+                        <button class="btn btn-sm" {{on "click" (fn this.editEmployee department)}}>
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" {{on "click" (fn this.deleteEmployee department)}}>
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <div class="empty-state">
+        <p>No employees found matching your search.</p>
+    </div>
+    {{/if}}
+</div>

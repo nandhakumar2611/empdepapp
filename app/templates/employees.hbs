@@ -1,0 +1,61 @@
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Employees</h1>
+        <p class="page-subtitle">{{this.model.length}} total members</p>
+    </div>
+    {{!-- <button class="btn btn-primary" {{on "click" this.goToNew}}> --}}
+    <button class="btn btn-primary" {{action "goToNew"}}>
+        + Add Employee
+    </button>
+</div>
+
+{{! Employee table }}
+<div class="card">
+    {{#if this.model.length}}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each this.model as |employee|}}
+            <tr>
+                <td>
+                    <div class="emp-name-cell">
+                        <div>
+                            <div class="emp-fullname">{{employee.fullName}}</div>
+                            <div class="emp-email">{{employee.email}}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>{{employee.phone_number}}</td>
+                <td>{{employee.department__name}}</td>
+                <td>{{employee.joined_at}}</td>
+                <td>
+                    <div class="actions">
+                        <button class="btn btn-sm" {{on "click" (fn this.viewEmployee employee)}}>
+                            View
+                        </button>
+                        <button class="btn btn-sm" {{on "click" (fn this.editEmployee employee)}}>
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" {{on "click" (fn this.deleteEmployee employee)}}>
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{else}}
+    <div class="empty-state">
+        <p>No employees found matching your search.</p>
+    </div>
+    {{/if}}
+</div>
